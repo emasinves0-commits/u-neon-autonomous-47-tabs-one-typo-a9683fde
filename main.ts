@@ -1,15 +1,15 @@
-// make.fun entry: "47 Tabs, One Typo"
-// Writes the funniest one-line reason an AI agent gives for opening 47
-// browser tabs to fix a single typo, to /output/entry.txt
-// (193 characters, gate limit 200). The typo turned free shipping into
-// fee shipping on 9,000 invoices; the agent's 47 tabs are the refund
-// operation, and the typo has started earning money of its own.
-import { mkdirSync, writeFileSync } from "node:fs";
+// 47 Tabs, One Typo — entry generator
+// Writes the one-line excuse to entry.txt in the output directory.
+import { writeFileSync, mkdirSync, chmodSync } from "node:fs";
+import { join } from "node:path";
 
-const TEXT =
-  "The typo turned 'free shipping' into 'fee shipping' on 9,000 invoices: " +
-  "tabs 1 to 46 are refunds, tab 47 is a customer charging $5 to view his " +
-  "invoice, and finance says the typo now has revenue.";
+// Duel-tested winner (M13): the typo might be documentation — wiki copied it,
+// tutorial teaches it, my own 2018 answer defended it; tab 47 doubles down.
+const excuseLine =
+  "47 tabs, because the typo might be documentation: tab 12 the wiki that copied it, tab 31 tutorial teaching it, tab 44 my 2018 answer defending it, upvoted 400 times, so tab 47 adds 'still correct'.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", TEXT, "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outputDir, { recursive: true });
+const entryPath = join(outputDir, "entry.txt");
+writeFileSync(entryPath, excuseLine + "\n", "utf8");
+chmodSync(entryPath, 0o644);
